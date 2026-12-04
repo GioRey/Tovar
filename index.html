@@ -4,14 +4,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Levantamiento de la Cruz - José David Tovar Romero</title>
+    <title>Levantamiento de Cruz - José David Tovar Romero</title>
+    <meta name="description"
+        content="Con profundo respeto, la familia Tovar Gutierrez les invita al Levantamiento de Cruz, Santa Misa y traslado al panteón en memoria de José David Tovar Romero este Domingo 6 de Diciembre.">
+    <meta name="theme-color" content="#070709">
+    <link rel="canonical" href="https://giorey.github.io/Tovar/">
+
+    <!-- Favicon (Minimalist Christian Cross matching the memorial design) -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+
+    <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="En Memoria de José David Tovar Romero">
+    <meta property="og:url" content="https://giorey.github.io/Tovar/">
+    <meta property="og:title" content="Levantamiento de Cruz — José David Tovar Romero (Q.E.P.D.)">
+    <meta property="og:description"
+        content="Con profundo respeto, la familia Tovar Gutierrez les invita al Levantamiento de Cruz, Santa Misa y colocación en el panteón este Domingo 6 de Diciembre.">
+    <meta property="og:image" content="https://giorey.github.io/Tovar/tovar.jpeg">
+    <meta property="og:image:secure_url" content="https://giorey.github.io/Tovar/tovar.jpeg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="642">
+    <meta property="og:image:height" content="1027">
+    <meta property="og:image:alt" content="En memoria de José David Tovar Romero">
+    <meta itemprop="image" content="https://giorey.github.io/Tovar/tovar.jpeg">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Levantamiento de Cruz — José David Tovar Romero (Q.E.P.D.)">
+    <meta name="twitter:description"
+        content="Con profundo respeto, la familia Tovar Gutierrez les invita al Levantamiento de Cruz, Santa Misa y colocación en el panteón este Domingo 6 de Diciembre.">
+    <meta name="twitter:image" content="https://giorey.github.io/Tovar/tovar.jpeg">
+    <meta name="twitter:image:alt" content="En memoria de José David Tovar Romero">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cinzel, Cormorant Garamond & Plus Jakarta Sans for solemn elegance and readability -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
     <script>
@@ -107,12 +140,58 @@
             filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.95));
         }
 
-        /* Solemn Card Styling */
+        /* Solemn Card Styling - Elevated contrast against deep black background */
         .memorial-card {
-            background: linear-gradient(180deg, rgba(19, 19, 25, 0.85) 0%, rgba(13, 13, 17, 0.95) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(12px);
+            background: linear-gradient(180deg, #1b1b26 0%, #13131c 100%);
+            border: 1px solid rgba(197, 180, 150, 0.24);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.08),
+                0 20px 45px -12px rgba(0, 0, 0, 0.92);
+        }
+
+        .memorial-card-interactive {
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .memorial-card-interactive:hover {
+            border-color: rgba(197, 180, 150, 0.48);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.11),
+                0 24px 50px -12px rgba(0, 0, 0, 0.96);
+        }
+
+        /* High-contrast Google Maps primary button matching the solemn gold-and-obsidian palette */
+        .btn-maps {
+            background-color: #c5b496;
+            color: #09090d;
+            border: 1px solid #d8cab0;
+            box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.85);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-maps:hover,
+        .btn-maps:focus-visible {
+            background-color: #242432;
+            color: #f8f5ef;
+            border-color: #c5b496;
+            box-shadow: 0 10px 26px -8px rgba(197, 180, 150, 0.32);
+            outline: none;
+        }
+
+        /* Secondary copy-address button with clear readability */
+        .btn-copy {
+            background-color: #222230;
+            color: #ececf2;
+            border: 1px solid rgba(197, 180, 150, 0.28);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-copy:hover,
+        .btn-copy:focus-visible {
+            background-color: #2f2f40;
+            color: #ffffff;
+            border-color: rgba(197, 180, 150, 0.55);
+            outline: none;
         }
 
         .divider-ornament {
@@ -153,24 +232,24 @@
     <canvas id="dustCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-40"></canvas>
 
     <!-- Main Container -->
-    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-8 py-10 sm:py-16">
 
         <!-- Top Solemn Header -->
         <header class="text-center animate-fade-in-slow">
             
 
-            <h1 class="font-cinzel text-2xl sm:text-4xl font-semibold tracking-[0.14em] text-silver-100 uppercase leading-snug">
+            <h1 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.12em] text-silver-100 uppercase leading-snug">
                 Levantamiento de Cruz
             </h1>
 
-            <div class="divider-ornament my-5">
-                <span class="text-gold-muted text-xs tracking-widest">&#10022;</span>
+            <div class="divider-ornament my-6">
+                <span class="text-gold-soft text-sm tracking-widest">&#10022;</span>
             </div>
 
             <!-- Oval Medallion Portrait + Highlighted Black Mourning Ribbon -->
-            <div class="relative w-[268px] sm:w-[308px] mx-auto my-8 select-none">
+            <div class="relative w-[300px] sm:w-[376px] md:w-[404px] max-w-[88vw] mx-auto my-9 select-none">
                 <!-- Decorative outer delicate ring -->
-                <div class="absolute -inset-2.5 rounded-[50%] border border-gold-muted/20 pointer-events-none"></div>
+                <div class="absolute -inset-3 rounded-[50%] border border-gold-muted/25 pointer-events-none"></div>
 
                 <!-- Crisp Oval Medallion Frame -->
                 <div class="portrait-medallion-outer relative w-full aspect-[4/5] mx-auto">
@@ -186,7 +265,7 @@
 
                 <!-- Characteristic Black Mourning Ribbon (Moño Negro de Luto) with Satin Sheen & Gold Trim -->
                 <div class="absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 z-20" title="Moño de luto">
-                    <svg class="ribbon-badge-glow relative w-24 h-28 sm:w-28 sm:h-32" viewBox="0 0 120 140" fill="none"
+                    <svg class="ribbon-badge-glow relative w-28 h-32 sm:w-32 sm:h-36" viewBox="0 0 120 140" fill="none"
                         xmlns="http://www.w3.org/2000/svg" aria-label="Moño negro de luto">
                         <defs>
                             <!-- Deep black satin base -->
@@ -270,11 +349,11 @@
             </div>
 
             <!-- Beloved Name -->
-            <div class="mt-2 space-y-2">
-                <p class="font-serif-elegant italic text-lg sm:text-xl text-silver-300">
+            <div class="mt-4 space-y-2.5">
+                <p class="font-serif-elegant italic text-xl sm:text-2xl text-silver-200 leading-snug">
                     En memoria de nuestro amado esposo, padre, hijo y hermano
                 </p>
-                <h2 class="font-cinzel text-2xl sm:text-4xl font-bold tracking-wide text-white">
+                <h2 class="font-cinzel text-3xl sm:text-5xl font-black tracking-wide text-white leading-tight">
                     José David Tovar Romero
                 </h2>
             </div>
@@ -282,56 +361,56 @@
 
         <!-- Solemn Message & Memorial Reflection -->
         <section class="memorial-card rounded-2xl p-6 sm:p-10 mt-10 text-center space-y-6">
-            <blockquote class="font-serif-elegant text-xl sm:text-2xl italic leading-relaxed text-silver-200 max-w-2xl mx-auto">
+            <blockquote class="font-serif-elegant text-[22px] sm:text-[27px] italic leading-relaxed text-silver-100 max-w-2xl mx-auto">
                 “Aunque tu partida deja un silencio profundo en nuestras vidas, tu recuerdo, tu nobleza y el amor que sembraste en quienes tuvimos la
                 dicha de conocerte permanecerán por siempre en nuestros corazones. Hoy elevamos nuestras oraciones para acompañar tu alma hacia la luz
                 y el descanso eterno.”
             </blockquote>
 
             <div class="divider-ornament">
-                <span class="w-1.5 h-1.5 rounded-full bg-gold-muted/70"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-soft/80"></span>
             </div>
 
-            <p class="text-sm sm:text-base text-silver-300 leading-relaxed max-w-xl mx-auto font-light">
-                Con profundo respeto y agradecimiento, la familia <strong class="font-medium text-silver-100">Tovar Gutierrez</strong> extiende una
+            <p class="text-base sm:text-[17px] text-silver-200 leading-relaxed max-w-xl mx-auto font-normal">
+                Con profundo respeto y agradecimiento, la familia <strong class="font-semibold text-white">Tovar Gutierrez</strong> extiende una
                 cordial invitación a familiares, amigos y seres queridos para acompañarnos en la ceremonia del <strong
-                    class="font-medium text-silver-100">Levantamiento de la Cruz</strong>, la Santa Misa y el traslado hacia su última morada.
+                    class="font-semibold text-white">Levantamiento de la Cruz</strong>, la Santa Misa y el traslado hacia su última morada.
             </p>
         </section>
 
         <!-- Itinerary & Locations Section -->
-        <section class="mt-10 space-y-6">
-            <div class="text-center space-y-2">
-                <span class="text-xs uppercase tracking-[0.3em] text-gold-muted">Itinerario Solemne</span>
-                <h3 class="font-cinzel text-2xl sm:text-3xl font-semibold text-silver-100">
+        <section class="mt-12 space-y-7">
+            <div class="text-center space-y-2.5">
+                <span class="text-sm uppercase tracking-[0.26em] font-semibold text-gold-soft block">Itinerario Solemne</span>
+                <h3 class="font-cinzel text-2xl sm:text-4xl font-bold text-white">
                     Domingo 6 de Diciembre
                 </h3>
-                <p class="text-sm text-silver-400">
+                <p class="text-base text-silver-200 max-w-xl mx-auto leading-relaxed">
                     Agradecemos puntualidad y su valiosa compañía en cada momento de oración
                 </p>
             </div>
 
             <!-- Timeline Cards -->
-            <div class="relative space-y-6 pt-2">
+            <div class="relative space-y-7 pt-2">
 
                 <!-- STEP 1: Inicio en el Domicilio -->
-                <article class="memorial-card rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:border-white/20">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
-                        <div class="flex items-center gap-3">
+                <article class="memorial-card memorial-card-interactive rounded-2xl p-5 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/15">
+                        <div class="flex items-center gap-3.5">
                             <span
-                                class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-mourning-800 border border-gold-muted/40 text-gold-soft font-cinzel text-sm font-semibold">
+                                class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-mourning-950 border border-gold-soft/50 text-gold-soft font-cinzel text-base font-bold">
                                 I
                             </span>
                             <div>
-                                <span class="text-xs uppercase tracking-widest text-silver-400 block">Primer Momento</span>
-                                <h4 class="font-cinzel text-lg sm:text-xl font-semibold text-white">
+                                <span class="text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold text-gold-soft block">Primer Momento</span>
+                                <h4 class="font-cinzel text-xl sm:text-2xl font-bold text-white leading-snug mt-0.5">
                                     Inicio del Levantamiento de Cruz
                                 </h4>
                             </div>
                         </div>
                         <div
-                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mourning-950 border border-white/10 text-gold-soft text-sm font-medium self-start sm:self-center">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-mourning-950 border border-gold-muted/40 text-gold-soft text-sm sm:text-base font-semibold self-start sm:self-center shrink-0">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <circle cx="12" cy="12" r="9"></circle>
                                 <path stroke-linecap="round" d="M12 7v5l3 2"></path>
                             </svg>
@@ -339,28 +418,28 @@
                         </div>
                     </div>
 
-                    <div class="mt-4 space-y-4">
-                        <p class="text-sm text-silver-300 leading-relaxed">
+                    <div class="mt-5 space-y-5">
+                        <p class="text-base sm:text-[17px] text-silver-200 leading-relaxed">
                             Nos reuniremos en su domicilio familiar para elevar las oraciones correspondientes y dar inicio al levantamiento de la
                             cruz.
                         </p>
 
-                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-mourning-950/70 border border-white/5">
-                            <svg class="w-5 h-5 text-gold-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75"
+                        <div class="flex items-start gap-3.5 p-4 rounded-xl bg-mourning-950/85 border border-gold-muted/20">
+                            <svg class="w-5 h-5 text-gold-soft shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2"
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z" />
                                 <circle cx="12" cy="11" r="2.5" />
                             </svg>
-                            <div class="text-sm">
-                                <p class="font-medium text-silver-100">Domicilio Particular</p>
-                                <p class="text-silver-400 mt-0.5">23 Cda. Cruz de Vicenteco</p>
+                            <div>
+                                <p class="text-base sm:text-[17px] font-semibold text-white">Domicilio Particular</p>
+                                <p class="text-[15px] sm:text-base text-silver-200 mt-1 leading-snug">23 Cda. Cruz de Vicenteco</p>
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap gap-3 pt-1">
+                        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-1">
                             <a href="https://maps.app.goo.gl/WSbp8UFp4qQ34y8w7" target="_blank" rel="noopener noreferrer"
-                                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-silver-100 text-mourning-950 font-medium text-sm hover:bg-white transition-colors shadow-lg">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                class="btn-maps w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl font-semibold text-base">
+                                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -368,7 +447,7 @@
                                 <span>Abrir en Google Maps</span>
                             </a>
                             <button type="button" onclick="copyAddress('23 Cda. Cruz de Vicenteco', this)"
-                                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-mourning-800 border border-white/10 text-silver-200 hover:bg-mourning-700 text-sm transition-colors">
+                                class="btn-copy w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-base">
                                 <span>Copiar dirección</span>
                             </button>
                         </div>
@@ -376,23 +455,23 @@
                 </article>
 
                 <!-- STEP 2: Santa Misa -->
-                <article class="memorial-card rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:border-white/20">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
-                        <div class="flex items-center gap-3">
+                <article class="memorial-card memorial-card-interactive rounded-2xl p-5 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/15">
+                        <div class="flex items-center gap-3.5">
                             <span
-                                class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-mourning-800 border border-gold-muted/40 text-gold-soft font-cinzel text-sm font-semibold">
+                                class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-mourning-950 border border-gold-soft/50 text-gold-soft font-cinzel text-base font-bold">
                                 II
                             </span>
                             <div>
-                                <span class="text-xs uppercase tracking-widest text-silver-400 block">Segundo Momento</span>
-                                <h4 class="font-cinzel text-lg sm:text-xl font-semibold text-white">
+                                <span class="text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold text-gold-soft block">Segundo Momento</span>
+                                <h4 class="font-cinzel text-xl sm:text-2xl font-bold text-white leading-snug mt-0.5">
                                     Celebración de la Santa Misa
                                 </h4>
                             </div>
                         </div>
                         <div
-                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mourning-950 border border-white/10 text-gold-soft text-sm font-medium self-start sm:self-center">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-mourning-950 border border-gold-muted/40 text-gold-soft text-sm sm:text-base font-semibold self-start sm:self-center shrink-0">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <circle cx="12" cy="12" r="9"></circle>
                                 <path stroke-linecap="round" d="M12 7v5l3 2"></path>
                             </svg>
@@ -400,27 +479,27 @@
                         </div>
                     </div>
 
-                    <div class="mt-4 space-y-4">
-                        <p class="text-sm text-silver-300 leading-relaxed">
+                    <div class="mt-5 space-y-5">
+                        <p class="text-base sm:text-[17px] text-silver-200 leading-relaxed">
                             Posteriormente, trasladaremos su cruz para escuchar la Eucaristía en su honor y encomendar su alma ante el altar.
                         </p>
 
-                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-mourning-950/70 border border-white/5">
-                            <svg class="w-5 h-5 text-gold-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75"
+                        <div class="flex items-start gap-3.5 p-4 rounded-xl bg-mourning-950/85 border border-gold-muted/20">
+                            <svg class="w-5 h-5 text-gold-soft shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2"
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z" />
                                 <circle cx="12" cy="11" r="2.5" />
                             </svg>
-                            <div class="text-sm">
-                                <p class="font-medium text-silver-100">Parroquia de San Bartolomé Apóstol de Naucalpan</p>
-                                <p class="text-silver-400 mt-0.5">C. Jdn. 3, Naucalpan Centro, 53000 Naucalpan de Juárez, Méx.</p>
+                            <div>
+                                <p class="text-base sm:text-[17px] font-semibold text-white">Parroquia de San Bartolomé Apóstol de Naucalpan</p>
+                                <p class="text-[15px] sm:text-base text-silver-200 mt-1 leading-snug">C. Jdn. 3, Naucalpan Centro, 53000 Naucalpan de Juárez, Méx.</p>
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap gap-3 pt-1">
+                        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-1">
                             <a href="https://maps.app.goo.gl/ZPBVzqg64iriaMGY6" target="_blank" rel="noopener noreferrer"
-                                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-silver-100 text-mourning-950 font-medium text-sm hover:bg-white transition-colors shadow-lg">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                class="btn-maps w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl font-semibold text-base">
+                                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -429,7 +508,7 @@
                             </a>
                             <button type="button"
                                 onclick="copyAddress('Parroquia de San Bartolomé Apóstol de Naucalpan, C. Jdn. 3, Naucalpan Centro, 53000 Naucalpan de Juárez, Méx.', this)"
-                                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-mourning-800 border border-white/10 text-silver-200 hover:bg-mourning-700 text-sm transition-colors">
+                                class="btn-copy w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-base">
                                 <span>Copiar dirección</span>
                             </button>
                         </div>
@@ -437,23 +516,23 @@
                 </article>
 
                 <!-- STEP 3: Traslado al Panteón -->
-                <article class="memorial-card rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:border-white/20">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
-                        <div class="flex items-center gap-3">
+                <article class="memorial-card memorial-card-interactive rounded-2xl p-5 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/15">
+                        <div class="flex items-center gap-3.5">
                             <span
-                                class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-mourning-800 border border-gold-muted/40 text-gold-soft font-cinzel text-sm font-semibold">
+                                class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-mourning-950 border border-gold-soft/50 text-gold-soft font-cinzel text-base font-bold">
                                 III
                             </span>
                             <div>
-                                <span class="text-xs uppercase tracking-widest text-silver-400 block">Tercer Momento</span>
-                                <h4 class="font-cinzel text-lg sm:text-xl font-semibold text-white">
+                                <span class="text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold text-gold-soft block">Tercer Momento</span>
+                                <h4 class="font-cinzel text-xl sm:text-2xl font-bold text-white leading-snug mt-0.5">
                                     Colocación de la Cruz en el Panteón
                                 </h4>
                             </div>
                         </div>
                         <div
-                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mourning-950 border border-white/10 text-gold-soft text-sm font-medium self-start sm:self-center">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-mourning-950 border border-gold-muted/40 text-gold-soft text-sm sm:text-base font-semibold self-start sm:self-center shrink-0">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <circle cx="12" cy="12" r="9"></circle>
                                 <path stroke-linecap="round" d="M12 7v5l3 2"></path>
                             </svg>
@@ -461,28 +540,28 @@
                         </div>
                     </div>
 
-                    <div class="mt-4 space-y-4">
-                        <p class="text-sm text-silver-300 leading-relaxed">
+                    <div class="mt-5 space-y-5">
+                        <p class="text-base sm:text-[17px] text-silver-200 leading-relaxed">
                             Al concluir la celebración religiosa, partiremos en acompañamiento hacia el camposanto para colocar su cruz en el lugar
                             donde descansan sus restos.
                         </p>
 
-                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-mourning-950/70 border border-white/5">
-                            <svg class="w-5 h-5 text-gold-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75"
+                        <div class="flex items-start gap-3.5 p-4 rounded-xl bg-mourning-950/85 border border-gold-muted/20">
+                            <svg class="w-5 h-5 text-gold-soft shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2"
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z" />
                                 <circle cx="12" cy="11" r="2.5" />
                             </svg>
-                            <div class="text-sm">
-                                <p class="font-medium text-silver-100">Panteón Municipal San Andrés Atoto</p>
-                                <p class="text-silver-400 mt-0.5">Blvd. Toluca S/N, El Conde, 53500 Naucalpan de Juárez, Méx.</p>
+                            <div>
+                                <p class="text-base sm:text-[17px] font-semibold text-white">Panteón Municipal San Andrés Atoto</p>
+                                <p class="text-[15px] sm:text-base text-silver-200 mt-1 leading-snug">Blvd. Toluca S/N, El Conde, 53500 Naucalpan de Juárez, Méx.</p>
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap gap-3 pt-1">
+                        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-1">
                             <a href="https://maps.app.goo.gl/mk9dV25kMfbv4xMw6" target="_blank" rel="noopener noreferrer"
-                                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-silver-100 text-mourning-950 font-medium text-sm hover:bg-white transition-colors shadow-lg">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                class="btn-maps w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl font-semibold text-base">
+                                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -491,7 +570,7 @@
                             </a>
                             <button type="button"
                                 onclick="copyAddress('Panteón Municipal San Andrés Atoto, Blvd. Toluca S/N, El Conde, 53500 Naucalpan de Juárez, Méx.', this)"
-                                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-mourning-800 border border-white/10 text-silver-200 hover:bg-mourning-700 text-sm transition-colors">
+                                class="btn-copy w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-base">
                                 <span>Copiar dirección</span>
                             </button>
                         </div>
@@ -502,23 +581,23 @@
         </section>
 
         <!-- Closing Prayer & Share Invitation -->
-        <footer class="mt-12 text-center space-y-8 pb-8">
-            <div class="memorial-card rounded-2xl p-6 sm:p-8 space-y-4">
-                <p class="font-serif-elegant italic text-xl sm:text-2xl text-silver-200">
+        <footer class="mt-12 text-center space-y-8 pb-10">
+            <div class="memorial-card rounded-2xl p-6 sm:p-9 space-y-4">
+                <p class="font-serif-elegant italic text-[22px] sm:text-[26px] leading-relaxed text-silver-100">
                     “Dales, Señor, el descanso eterno, y brille para él la luz perpetua. Descanse en paz. Amén.”
                 </p>
             </div>
 
-            <div class="space-y-1 text-xs text-silver-500">
-                <p>Familia Tovar Gutierrez  &bull; Agradecemos sus oraciones y solidaridad</p>
-                <p class="font-cinzel tracking-widest text-[11px] text-silver-400 pt-1">José David Tovar Romero &dagger;</p>
+            <div class="space-y-1.5 text-sm sm:text-base text-silver-300">
+                <p>Familia Tovar Gutierrez &bull; Agradecemos sus oraciones y solidaridad</p>
+                <p class="font-cinzel font-semibold tracking-widest text-sm sm:text-base text-silver-200 pt-1">José David Tovar Romero &dagger;</p>
             </div>
         </footer>
     </main>
 
     <!-- Custom Toast Notification (No alert() used) -->
     <div id="toastNotification" role="status" aria-live="polite"
-        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-mourning-800 border border-gold-muted/50 text-silver-100 text-sm shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-max max-w-[90vw] text-center px-5 py-3.5 rounded-xl bg-mourning-800 border border-gold-soft/60 text-white text-base font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
         Mensaje copiado
     </div>
 
