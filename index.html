@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Levantamiento de la Cruz - José David Tovar Romero</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Cormorant Garamond & Plus Jakarta Sans for solemn elegance and readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cinzel': ['"Cinzel"', 'serif'],
+                        'serif-elegant': ['"Cormorant Garamond"', 'serif'],
+                        'sans-clean': ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        mourning: {
+                            950: '#070709',
+                            900: '#0d0d11',
+                            850: '#131319',
+                            800: '#1b1b24',
+                            700: '#2a2a36',
+                        },
+                        silver: {
+                            100: '#f4f4f6',
+                            200: '#e2e2e8',
+                            300: '#c4c4cf',
+                            400: '#9898a8',
+                            500: '#6e6e80',
+                        },
+                        gold: {
+                            muted: '#a89674',
+                            soft: '#c5b496',
+                        }
+                    },
+                    animation: {
+                        'fade-in-slow': 'fadeIn 1.6s ease-out forwards',
+                        'candle-flicker': 'flicker 3.5s infinite alternate ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(14px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        flicker: {
+                            '0%, 100%': { opacity: '0.85', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.04)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070709;
+            color: #e2e2e8;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Solid deep mourning background */
+        .ambient-bg {
+            background-color: #070709;
+        }
+
+        /* Oval medallion portrait with crisp cutout and subtle inner diffusion */
+        .portrait-medallion-outer {
+            border-radius: 50%;
+            padding: 7px;
+            background: linear-gradient(155deg, rgba(197, 180, 150, 0.55) 0%, rgba(168, 150, 116, 0.18) 48%, rgba(197, 180, 150, 0.45) 100%);
+            box-shadow:
+                0 0 0 1px rgba(197, 180, 150, 0.16),
+                0 22px 50px -12px rgba(0, 0, 0, 0.92);
+        }
+
+        .portrait-medallion-inner {
+            position: relative;
+            border-radius: 50%;
+            overflow: hidden;
+            isolation: isolate;
+            clip-path: ellipse(50% 50% at 50% 50%);
+            -webkit-clip-path: ellipse(50% 50% at 50% 50%);
+            background-color: #0d0d11;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+        }
+
+        .portrait-vignette-overlay {
+            background:
+                radial-gradient(ellipse 68% 64% at 50% 42%, transparent 50%, rgba(7, 7, 9, 0.48) 78%, rgba(7, 7, 9, 0.88) 100%),
+                linear-gradient(to bottom, rgba(7, 7, 9, 0.22) 0%, transparent 18%, transparent 70%, rgba(7, 7, 9, 0.78) 100%);
+        }
+
+        /* Crisp shadow for the black mourning bow without hazy light halo */
+        .ribbon-badge-glow {
+            filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.95));
+        }
+
+        /* Solemn Card Styling */
+        .memorial-card {
+            background: linear-gradient(180deg, rgba(19, 19, 25, 0.85) 0%, rgba(13, 13, 17, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+        }
+
+        .divider-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .divider-ornament::before,
+        .divider-ornament::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            max-width: 110px;
+            background: linear-gradient(90deg, transparent, rgba(168, 150, 116, 0.45), transparent);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #070709;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a36;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+
+<body class="ambient-bg min-h-screen antialiased selection:bg-stone-700 selection:text-white">
+
+    <!-- Subtle Floating Particle / Candlelight Dust Canvas -->
+    <canvas id="dustCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-40"></canvas>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+
+        <!-- Top Solemn Header -->
+        <header class="text-center animate-fade-in-slow">
+            
+
+            <h1 class="font-cinzel text-2xl sm:text-4xl font-semibold tracking-[0.14em] text-silver-100 uppercase leading-snug">
+                Levantamiento de Cruz
+            </h1>
+
+            <div class="divider-ornament my-5">
+                <span class="text-gold-muted text-xs tracking-widest">&#10022;</span>
+            </div>
+
+            <!-- Oval Medallion Portrait + Highlighted Black Mourning Ribbon -->
+            <div class="relative w-[268px] sm:w-[308px] mx-auto my-8 select-none">
+                <!-- Decorative outer delicate ring -->
+                <div class="absolute -inset-2.5 rounded-[50%] border border-gold-muted/20 pointer-events-none"></div>
+
+                <!-- Crisp Oval Medallion Frame -->
+                <div class="portrait-medallion-outer relative w-full aspect-[4/5] mx-auto">
+                    <div class="portrait-medallion-inner w-full h-full">
+                        <img id="memorialPortrait" src="tovar.jpeg"
+                            alt="Fotografía en memoria de José David Tovar Romero"
+                            style="object-position: 50% 0%; transform: translateX(5.5%) scale(1.38); transform-origin: 45% 22%;"
+                            class="w-full h-full object-cover grayscale-[28%] contrast-[1.06] brightness-[0.96] transition-transform duration-1000" />
+                        <!-- Subtle edge & bottom vignette diffusion -->
+                        <div class="portrait-vignette-overlay absolute inset-0 pointer-events-none rounded-[50%]"></div>
+                    </div>
+                </div>
+
+                <!-- Characteristic Black Mourning Ribbon (Moño Negro de Luto) with Satin Sheen & Gold Trim -->
+                <div class="absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 z-20" title="Moño de luto">
+                    <svg class="ribbon-badge-glow relative w-24 h-28 sm:w-28 sm:h-32" viewBox="0 0 120 140" fill="none"
+                        xmlns="http://www.w3.org/2000/svg" aria-label="Moño negro de luto">
+                        <defs>
+                            <!-- Deep black satin base -->
+                            <linearGradient id="ribbonSatinBase" x1="10%" y1="0%" x2="90%" y2="100%">
+                                <stop offset="0%" stop-color="#363642" />
+                                <stop offset="35%" stop-color="#141419" />
+                                <stop offset="70%" stop-color="#09090c" />
+                                <stop offset="100%" stop-color="#22222b" />
+                            </linearGradient>
+                            <!-- Darker inner cavity inside the loops -->
+                            <linearGradient id="ribbonCavity" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#040406" />
+                                <stop offset="100%" stop-color="#181820" />
+                            </linearGradient>
+                            <!-- Glossy silk specular sheen (left & right symmetrical) -->
+                            <linearGradient id="ribbonSilkSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.36" />
+                                <stop offset="45%" stop-color="#d6d6e2" stop-opacity="0.16" />
+                                <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+                            </linearGradient>
+                            <linearGradient id="ribbonSilkSheenRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.36" />
+                                <stop offset="45%" stop-color="#d6d6e2" stop-opacity="0.16" />
+                                <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+                            </linearGradient>
+                            <!-- Tail silk gradient -->
+                            <linearGradient id="ribbonTailGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                                <stop offset="0%" stop-color="#0b0b0f" />
+                                <stop offset="45%" stop-color="#272731" />
+                                <stop offset="100%" stop-color="#0f0f14" />
+                            </linearGradient>
+                            <!-- Refined champagne-silver metallic trim -->
+                            <linearGradient id="ribbonTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#e5dcc8" stop-opacity="0.95" />
+                                <stop offset="50%" stop-color="#b4a382" stop-opacity="0.82" />
+                                <stop offset="100%" stop-color="#ece8df" stop-opacity="0.9" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Left Tail -->
+                        <path d="M52 56 L19 124 L37 115 L47 131 L62 62 Z"
+                            fill="url(#ribbonTailGrad)" stroke="url(#ribbonTrim)" stroke-width="1.45" stroke-linejoin="round" />
+                        <path d="M53 60 L27 117 L37 112 L58 63 Z" fill="url(#ribbonSilkSheen)" />
+
+                        <!-- Right Tail -->
+                        <path d="M68 56 L101 124 L83 115 L73 131 L58 62 Z"
+                            fill="url(#ribbonTailGrad)" stroke="url(#ribbonTrim)" stroke-width="1.45" stroke-linejoin="round" />
+                        <path d="M67 60 L93 117 L83 112 L62 63 Z" fill="url(#ribbonSilkSheenRight)" />
+
+                        <!-- Left Loop -->
+                        <path d="M55 47 C27 10, 4 28, 13 55 C20 75, 45 64, 55 54 Z"
+                            fill="url(#ribbonSatinBase)" stroke="url(#ribbonTrim)" stroke-width="1.55" stroke-linejoin="round" />
+                        <!-- Left Loop Inner Shadow Fold -->
+                        <path d="M50 49 C33 27, 19 36, 23 51 C26 60, 41 56, 51 51 Z"
+                            fill="url(#ribbonCavity)" opacity="0.85" />
+                        <!-- Left Loop Top Silk Highlight -->
+                        <path d="M53 45 C30 16, 12 27, 17 47 C20 35, 34 27, 52 47 Z"
+                            fill="url(#ribbonSilkSheen)" />
+
+                        <!-- Right Loop -->
+                        <path d="M65 47 C93 10, 116 28, 107 55 C100 75, 75 64, 65 54 Z"
+                            fill="url(#ribbonSatinBase)" stroke="url(#ribbonTrim)" stroke-width="1.55" stroke-linejoin="round" />
+                        <!-- Right Loop Inner Shadow Fold -->
+                        <path d="M70 49 C87 27, 101 36, 97 51 C94 60, 79 56, 69 51 Z"
+                            fill="url(#ribbonCavity)" opacity="0.85" />
+                        <!-- Right Loop Top Silk Highlight -->
+                        <path d="M67 45 C90 16, 108 27, 103 47 C100 35, 86 27, 68 47 Z"
+                            fill="url(#ribbonSilkSheenRight)" />
+
+                        <!-- Center Sculpted Knot -->
+                        <path d="M53 41 C56 39, 64 39, 67 41 C69 44, 69 55, 67 59 C64 61, 56 61, 53 59 C51 55, 51 44, 53 41 Z"
+                            fill="url(#ribbonSatinBase)" stroke="url(#ribbonTrim)" stroke-width="1.55" />
+                        <!-- Knot Specular Reflection -->
+                        <path d="M55 43 C58 42, 62 42, 65 43 C64 47, 56 47, 55 43 Z"
+                            fill="#ffffff" fill-opacity="0.28" />
+                        <!-- Subtle Knot Creases -->
+                        <path d="M53 47 Q60 49 67 47" stroke="#d8ceb8" stroke-opacity="0.35" stroke-width="0.9" stroke-linecap="round" />
+                        <path d="M53 53 Q60 55 67 53" stroke="#d8ceb8" stroke-opacity="0.25" stroke-width="0.9" stroke-linecap="round" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Beloved Name -->
+            <div class="mt-2 space-y-2">
+                <p class="font-serif-elegant italic text-lg sm:text-xl text-silver-300">
+                    En memoria de nuestro amado esposo, padre, hijo y hermano
+                </p>
+                <h2 class="font-cinzel text-2xl sm:text-4xl font-bold tracking-wide text-white">
+                    José David Tovar Romero
+                </h2>
+            </div>
+        </header>
+
+        <!-- Solemn Message & Memorial Reflection -->
+        <section class="memorial-card rounded-2xl p-6 sm:p-10 mt-10 text-center space-y-6">
+            <blockquote class="font-serif-elegant text-xl sm:text-2xl italic leading-relaxed text-silver-200 max-w-2xl mx-auto">
+                “Aunque tu partida deja un silencio profundo en nuestras vidas, tu recuerdo, tu nobleza y el amor que sembraste en quienes tuvimos la
+                dicha de conocerte permanecerán por siempre en nuestros corazones. Hoy elevamos nuestras oraciones para acompañar tu alma hacia la luz
+                y el descanso eterno.”
+            </blockquote>
+
+            <div class="divider-ornament">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-muted/70"></span>
+            </div>
+
+            <p class="text-sm sm:text-base text-silver-300 leading-relaxed max-w-xl mx-auto font-light">
+                Con profundo respeto y agradecimiento, la familia <strong class="font-medium text-silver-100">Tovar Gutierrez</strong> extiende una
+                cordial invitación a familiares, amigos y seres queridos para acompañarnos en la ceremonia del <strong
+                    class="font-medium text-silver-100">Levantamiento de la Cruz</strong>, la Santa Misa y el traslado hacia su última morada.
+            </p>
+        </section>
+
+        <!-- Itinerary & Locations Section -->
+        <section class="mt-10 space-y-6">
+            <div class="text-center space-y-2">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold-muted">Itinerario Solemne</span>
+                <h3 class="font-cinzel text-2xl sm:text-3xl font-semibold text-silver-100">
+                    Domingo 6 de Diciembre
+                </h3>
+                <p class="text-sm text-silver-400">
+                    Agradecemos puntualidad y su valiosa compañía en cada momento de oración
+                </p>
+            </div>
+
+            <!-- Timeline Cards -->
+            <div class="relative space-y-6 pt-2">
+
+                <!-- STEP 1: Inicio en el Domicilio -->
+                <article class="memorial-card rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:border-white/20">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-mourning-800 border border-gold-muted/40 text-gold-soft font-cinzel text-sm font-semibold">
+                                I
+                            </span>
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-silver-400 block">Primer Momento</span>
+                                <h4 class="font-cinzel text-lg sm:text-xl font-semibold text-white">
+                                    Inicio del Levantamiento de Cruz
+                                </h4>
+                            </div>
+                        </div>
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mourning-950 border border-white/10 text-gold-soft text-sm font-medium self-start sm:self-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+                            </svg>
+                            <span>9:00 AM</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 space-y-4">
+                        <p class="text-sm text-silver-300 leading-relaxed">
+                            Nos reuniremos en su domicilio familiar para elevar las oraciones correspondientes y dar inicio al levantamiento de la
+                            cruz.
+                        </p>
+
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-mourning-950/70 border border-white/5">
+                            <svg class="w-5 h-5 text-gold-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z" />
+                                <circle cx="12" cy="11" r="2.5" />
+                            </svg>
+                            <div class="text-sm">
+                                <p class="font-medium text-silver-100">Domicilio Particular</p>
+                                <p class="text-silver-400 mt-0.5">23 Cda. Cruz de Vicenteco</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <a href="https://maps.app.goo.gl/WSbp8UFp4qQ34y8w7" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-silver-100 text-mourning-950 font-medium text-sm hover:bg-white transition-colors shadow-lg">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span>Abrir en Google Maps</span>
+                            </a>
+                            <button type="button" onclick="copyAddress('23 Cda. Cruz de Vicenteco', this)"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-mourning-800 border border-white/10 text-silver-200 hover:bg-mourning-700 text-sm transition-colors">
+                                <span>Copiar dirección</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- STEP 2: Santa Misa -->
+                <article class="memorial-card rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:border-white/20">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-mourning-800 border border-gold-muted/40 text-gold-soft font-cinzel text-sm font-semibold">
+                                II
+                            </span>
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-silver-400 block">Segundo Momento</span>
+                                <h4 class="font-cinzel text-lg sm:text-xl font-semibold text-white">
+                                    Celebración de la Santa Misa
+                                </h4>
+                            </div>
+                        </div>
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mourning-950 border border-white/10 text-gold-soft text-sm font-medium self-start sm:self-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+                            </svg>
+                            <span>1:00 PM</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 space-y-4">
+                        <p class="text-sm text-silver-300 leading-relaxed">
+                            Posteriormente, trasladaremos su cruz para escuchar la Eucaristía en su honor y encomendar su alma ante el altar.
+                        </p>
+
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-mourning-950/70 border border-white/5">
+                            <svg class="w-5 h-5 text-gold-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z" />
+                                <circle cx="12" cy="11" r="2.5" />
+                            </svg>
+                            <div class="text-sm">
+                                <p class="font-medium text-silver-100">Parroquia de San Bartolomé Apóstol de Naucalpan</p>
+                                <p class="text-silver-400 mt-0.5">C. Jdn. 3, Naucalpan Centro, 53000 Naucalpan de Juárez, Méx.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <a href="https://maps.app.goo.gl/ZPBVzqg64iriaMGY6" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-silver-100 text-mourning-950 font-medium text-sm hover:bg-white transition-colors shadow-lg">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span>Abrir en Google Maps</span>
+                            </a>
+                            <button type="button"
+                                onclick="copyAddress('Parroquia de San Bartolomé Apóstol de Naucalpan, C. Jdn. 3, Naucalpan Centro, 53000 Naucalpan de Juárez, Méx.', this)"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-mourning-800 border border-white/10 text-silver-200 hover:bg-mourning-700 text-sm transition-colors">
+                                <span>Copiar dirección</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- STEP 3: Traslado al Panteón -->
+                <article class="memorial-card rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:border-white/20">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-mourning-800 border border-gold-muted/40 text-gold-soft font-cinzel text-sm font-semibold">
+                                III
+                            </span>
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-silver-400 block">Tercer Momento</span>
+                                <h4 class="font-cinzel text-lg sm:text-xl font-semibold text-white">
+                                    Colocación de la Cruz en el Panteón
+                                </h4>
+                            </div>
+                        </div>
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mourning-950 border border-white/10 text-gold-soft text-sm font-medium self-start sm:self-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+                            </svg>
+                            <span>Al terminar la Misa</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 space-y-4">
+                        <p class="text-sm text-silver-300 leading-relaxed">
+                            Al concluir la celebración religiosa, partiremos en acompañamiento hacia el camposanto para colocar su cruz en el lugar
+                            donde descansan sus restos.
+                        </p>
+
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-mourning-950/70 border border-white/5">
+                            <svg class="w-5 h-5 text-gold-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z" />
+                                <circle cx="12" cy="11" r="2.5" />
+                            </svg>
+                            <div class="text-sm">
+                                <p class="font-medium text-silver-100">Panteón Municipal San Andrés Atoto</p>
+                                <p class="text-silver-400 mt-0.5">Blvd. Toluca S/N, El Conde, 53500 Naucalpan de Juárez, Méx.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <a href="https://maps.app.goo.gl/mk9dV25kMfbv4xMw6" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-silver-100 text-mourning-950 font-medium text-sm hover:bg-white transition-colors shadow-lg">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span>Abrir en Google Maps</span>
+                            </a>
+                            <button type="button"
+                                onclick="copyAddress('Panteón Municipal San Andrés Atoto, Blvd. Toluca S/N, El Conde, 53500 Naucalpan de Juárez, Méx.', this)"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-mourning-800 border border-white/10 text-silver-200 hover:bg-mourning-700 text-sm transition-colors">
+                                <span>Copiar dirección</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Closing Prayer & Share Invitation -->
+        <footer class="mt-12 text-center space-y-8 pb-8">
+            <div class="memorial-card rounded-2xl p-6 sm:p-8 space-y-4">
+                <p class="font-serif-elegant italic text-xl sm:text-2xl text-silver-200">
+                    “Dales, Señor, el descanso eterno, y brille para él la luz perpetua. Descanse en paz. Amén.”
+                </p>
+            </div>
+
+            <div class="space-y-1 text-xs text-silver-500">
+                <p>Familia Tovar Gutierrez  &bull; Agradecemos sus oraciones y solidaridad</p>
+                <p class="font-cinzel tracking-widest text-[11px] text-silver-400 pt-1">José David Tovar Romero &dagger;</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toastNotification" role="status" aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-mourning-800 border border-gold-muted/50 text-silver-100 text-sm shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+        Mensaje copiado
+    </div>
+
+    <script>
+        // Handle image fallback gracefully if local file path isn't resolved in an isolated preview
+        const portraitImg = document.getElementById('memorialPortrait');
+        portraitImg.onerror = function () {
+            this.onerror = null;
+            this.src = 'https://placehold.co/600x750/131319/a89674?text=En+Memoria+de%0AJosé+David+Tovar+Romero';
+        };
+
+        // Toast helper function
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        // Copy text to clipboard using reliable textarea + execCommand fallback
+        function copyTextFallback(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                return true;
+            } catch (err) {
+                return false;
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function copyAddress(address, btnElement) {
+            const success = copyTextFallback(address);
+            if (success) {
+                showToast('Dirección copiada al portapapeles');
+                const originalText = btnElement.innerHTML;
+                btnElement.innerHTML = '<span class="text-gold-soft">✓ Copiada</span>';
+                setTimeout(() => {
+                    btnElement.innerHTML = originalText;
+                }, 2000);
+            }
+        }
+
+        function shareInvitation() {
+            const summaryText =
+                `✝️ INVITACIÓN AL LEVANTAMIENTO DE LA CRUZ ✝️
+En memoria de nuestro hermano: José David Tovar Romero (Q.E.P.D.)
+
+Con profundo respeto les invitamos a acompañarnos este Domingo 6 de Diciembre:
+
+🕯️ 9:00 AM - Inicio del Levantamiento de Cruz
+Domicilio: 23 Cda. Cruz de Vicenteco
+Ubicación: https://maps.app.goo.gl/WSbp8UFp4qQ34y8w7
+
+⛪ 1:00 PM - Santa Misa
+Parroquia de San Bartolomé Apóstol de Naucalpan (C. Jdn. 3, Naucalpan Centro)
+Ubicación: https://maps.app.goo.gl/ZPBVzqg64iriaMGY6
+
+🕊️ Al terminar la misa - Traslado de la Cruz al Panteón
+Panteón Municipal San Andrés Atoto (Blvd. Toluca S/N, El Conde, Naucalpan)
+Ubicación: https://maps.app.goo.gl/mk9dV25kMfbv4xMw6
+
+Agradecemos profundamente sus oraciones y compañía.`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Levantamiento de la Cruz - José David Tovar Romero',
+                    text: summaryText
+                }).catch(() => {
+                    copyTextFallback(summaryText);
+                    showToast('Invitación copiada para compartir');
+                });
+            } else {
+                copyTextFallback(summaryText);
+                showToast('Texto de invitación copiado para compartir');
+            }
+        }
+
+        // Subtle, peaceful ambient light particles (like soft candlelight embers)
+        (function initAmbientDust() {
+            const canvas = document.getElementById('dustCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            const count = Math.min(28, Math.floor(window.innerWidth / 45));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.4 + 0.4,
+                    speedY: -(Math.random() * 0.22 + 0.06),
+                    speedX: (Math.random() - 0.5) * 0.12,
+                    alpha: Math.random() * 0.45 + 0.1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let p of particles) {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    if (p.y < -10) {
+                        p.y = canvas.height + 10;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(197, 180, 150, ${p.alpha})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(animate);
+            }
+
+            window.onload = function () {
+                animate();
+            };
+        })();
+    </script>
+</body>
+
+</html>
